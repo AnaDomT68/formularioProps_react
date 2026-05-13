@@ -3,6 +3,7 @@ import Input from './Input'; //importará el compoente Input que servirá pra pi
 import Select from './Select'; //importa el componente Select para el desplegable de población
 import Textarea from './Textarea'; //importa el componente Textarea para el campo de descripción
 import Checkbox from './Checkbox'; //importa el componente Checkbos para las casillas de verificación
+import Boton from './Boton';
 
 export default function Div({ tipo }) { //define el componente Div, aquí se usa desestructuring de props: en vez de escribir props.tipo, se extrae directametne tipo
     let label; //creo una variable label que guardará el componente del texto o etiqueta
@@ -12,11 +13,11 @@ export default function Div({ tipo }) { //define el componente Div, aquí se usa
     switch (tipo) { //empieza una estructura condicional; según el valor de {tipo} se construirá una parte distinta del formulario; si la clave es == a nombre, entra aquí
         case "nombre":
             label = <Label texto_label="Nombre:" for_label="nombre" /> //asigna al label el componente Label pasando 2 props: texto_label (el texto visible) y for_label (el identificador al q se asocia la etiqueta)
-            input = <Input tipo_input="text" name_input="nombre" id="Nombre:" maxlength="50" /> //asigna al input el componente input con las props necesarias para un campo de texto
+            input = <Input tipo_input="text" name_input="nombre" id="Nombre:" maxLength="50" /> //asigna al input el componente input con las props necesarias para un campo de texto
             break; // sale del switch para que no siga evaluando más casos
         case "apellidos": //hace lo mismo pero con apellidos
             label = <Label texto_label="Apellidos:" for_label="apellidos" />
-            input = <Input tipo_input="text" name_input="apellidos" id="Apellidos:" maxlength="50" />
+            input = <Input tipo_input="text" name_input="apellidos" id="Apellidos:" maxLength="50" />
             break;
 
         case "sexo":
@@ -60,7 +61,7 @@ export default function Div({ tipo }) { //define el componente Div, aquí se usa
             break;
 
         case "info":
-            label = null; //no hay etiqueta separada a la izquierda
+            label = <></>; //no hay etiqueta separada a la izquierda
             input = (
                 <> {/*agrupamos el checkbox y el texto explicativo*/}
                     <Checkbox name_checkbox="info" id_checkbox="info" defaultChecked_checkbox={true} />
@@ -70,7 +71,7 @@ export default function Div({ tipo }) { //define el componente Div, aquí se usa
             break;
 
         case "condiciones": //igual que el anterior pero con el texto de condiciones
-            label = null;
+            label = null;//No poner, mejor el componente vacío
             input = (
                 <>
                     <Checkbox name_checkbox="condiciones" id_checkbox="condiciones" />
@@ -88,10 +89,12 @@ export default function Div({ tipo }) { //define el componente Div, aquí se usa
             label = <Label texto_label="Default:" for_label="default" />; //muestra una etiqueta genérica
             input = null; //no se pinta ningún input
     }
-} 
+
 return (
-    <div> {/*devuelve un div con el contenido del label, un salto de línea, el contenido del input y otro salto de línea*/}
+  
+    <div> 
         {label} <br />
         {input} <br />
     </div>
 );
+}
