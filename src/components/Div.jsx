@@ -21,7 +21,7 @@ export default function Div({ tipo }) { //define el componente Div, aquí se usa
             break;
 
         case "sexo":
-            label = <span>Sexo:</span>; //no hace falta el label normal xq el texto de "Sexo:" no apunta a un único input, así que se usa span.
+            label =  <Label texto_label="Sexo:" for_label="sexo" />  //Davinia usar label normal en lugar de span ya que el texto esta conectado a un imput mediante htmlFor
             input = (
                 <> {/*se asigna un grupo de elementos usando un fragmento <>... </> para no añadir un div extra; dentro un radio para hombre, su etiqueta label, otro radio para mujer y su etiqueta*/}
                     <Input tipo_input="radio" name_input="sexo" id_input="sexo-h" value_input="h" />
@@ -61,7 +61,7 @@ export default function Div({ tipo }) { //define el componente Div, aquí se usa
             break;
 
         case "info":
-            label = <></>; //no hay etiqueta separada a la izquierda
+            label = <></>; //no hay etiqueta separada a la izquierda, poner el componente vacio mejor que null
             input = (
                 <> {/*agrupamos el checkbox y el texto explicativo*/}
                     <Checkbox name_checkbox="info" id_checkbox="info" defaultChecked_checkbox={true} />
@@ -71,7 +71,7 @@ export default function Div({ tipo }) { //define el componente Div, aquí se usa
             break;
 
         case "condiciones": //igual que el anterior pero con el texto de condiciones
-            label = null;//No poner, mejor el componente vacío
+            label = <></>; //no hay etiqueta separada a la izquierda, poner el componente vacio mejor que null
             input = (
                 <>
                     <Checkbox name_checkbox="condiciones" id_checkbox="condiciones" />
@@ -81,13 +81,13 @@ export default function Div({ tipo }) { //define el componente Div, aquí se usa
             break;
 
         case "enviar":
-            label = null; //no se pinta ninguna etiqueta
+            label = <></>; //no se pinta ninguna etiqueta, poner el componente vacio mejor que null
             input = <Boton value_button="Enviar" />; //aquí sólo se pinta el botón
             break;
 
         default: //caso por defecto, por si el {tipo} no coincide con ninguno de los anteriores
             label = <Label texto_label="Default:" for_label="default" />; //muestra una etiqueta genérica
-            input = null; //no se pinta ningún input
+            input = <></>; //no se pinta ningún input, poner el componente vacio mejor que null
     }
 
 return (
